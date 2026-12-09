@@ -18,10 +18,12 @@ class TestDeliveryValidation(unittest.TestCase):
         cost, date = calculate_delivery_cost(0.05, 100, "обычный")
         self.assertEqual(cost, -1)
 
+
     def test_weight_above_maximum_returns_error(self):
         logging.info("Запуск: test_weight_above_maximum_returns_error")
-        cost, date = calculate_delivery_cost(51.0, 100, "обычный")
+        cost, date = calculate_delivery_cost(70.0, 70, "обычный")
         self.assertEqual(cost, -1)
+        self.assertEqual(date, "0000-00-00")
 
     def test_distance_below_one_returns_error(self):
         logging.info("Запуск: test_distance_below_one_returns_error")
